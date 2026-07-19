@@ -5,6 +5,8 @@ const cors = require("cors");
 const path = require("path");
 
 dotenv.config();
+const dns = require("dns");
+dns.setServers(["8.8.8.8", "8.8.4.4"]);
 
 const app = express();
 
@@ -36,8 +38,10 @@ mongoose
   .then(() => {
     console.log("✅ MongoDB Connected");
 
-    app.listen(process.env.PORT, () => {
-      console.log(`🚀 Server running on http://localhost:${process.env.PORT}`);
+    const PORT = process.env.PORT || 5000;
+
+    app.listen(PORT, () => {
+      console.log(`🚀 Server running on port ${PORT}`);
     });
   })
   .catch((error) => {
