@@ -1,0 +1,222 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
+
+* {
+  /* margin:0;
+padding:0; */
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: #f3f6fb;
+}
+
+.container {
+  width: 95%;
+  max-width: 1400px;
+  margin: auto;
+  padding: 30px 0;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.header h1 {
+  font-size: 34px;
+  color: #1e293b;
+}
+
+.header p {
+  margin-top: 5px;
+  color: #64748b;
+}
+
+#logout {
+  background: #ef4444;
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+#logout:hover {
+  background: #dc2626;
+  transform: translateY(-2px);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: 250px;
+  margin-bottom: 30px;
+}
+
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  border-left: 6px solid #2563eb;
+}
+
+.card h2 {
+  font-size: 18px;
+  color: #64748b;
+  margin-bottom: 10px;
+}
+
+.card h1 {
+  font-size: 42px;
+  color: #2563eb;
+}
+
+.table-container {
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.08);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+thead {
+  background: #2563eb;
+  color: white;
+}
+
+thead th {
+  padding: 18px;
+  font-weight: 600;
+  text-align: left;
+}
+
+tbody td {
+  padding: 18px;
+  border-bottom: 1px solid #e2e8f0;
+  color: #334155;
+  vertical-align: top;
+}
+
+tbody tr:hover {
+  background: #f8fbff;
+}
+
+.delete-btn {
+  background: #ef4444;
+  color: white;
+  border: none;
+  padding: 9px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.delete-btn:hover {
+  background: #dc2626;
+}
+
+.message {
+  max-width: 400px;
+  white-space: normal;
+  line-height: 1.5;
+}
+
+.project-admin {
+  height: 500px;
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.08);
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background-color: #e2e8f0;
+  margin: 20px;
+}
+
+#projectForm {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  flex-direction: column;
+  margin: 20px;
+  row-gap: 20px;
+}
+
+input,
+textarea {
+  width: 200px;
+}
+
+button {
+  background-color: blue;
+  color: white;
+}
+
+button:hover {
+  transform: scale(1.1);
+  cursor: pointer;
+  transition: ease-in 2s;
+}
+
+.skill-admin{
+  display: flex;
+  align-items: center;
+  text-align: center;
+  flex-direction: column;
+  margin: 20px;
+  box-shadow: 0px 5px 0 10x rgba(0, 0, 0, 0.08);
+  border-radius: 20px;
+  background-color: #e2e8f0;
+  padding: 20px;
+}
+
+#skillForm{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 20px;
+}
+
+
+
+@media (max-width: 768px) {
+  .header {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .table-container {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    /* max-width: 600px; */
+  }
+
+
+  /* table {
+    min-width: 900px;
+  } */
+
+  .project-admin {
+    display: flex;
+    text-align: center;
+    flex-direction: column;
+  }
+}

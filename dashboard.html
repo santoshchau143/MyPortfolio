@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="css/dashboard.css" />
+  </head>
+  <body>
+    <!-- Request Section  -->
+    <section>
+      <div class="container">
+        <header class="header">
+          <div>
+            <h1>Admin Dashboard</h1>
+            <p>Manage Portfolio Contact Messages</p>
+          </div>
+
+          <button id="logout">Logout</button>
+        </header>
+
+        <!-- Request List  -->
+        <div class="cards">
+          <div class="card">
+            <h2>Total Messages</h2>
+            <h1 id="totalMessages">0</h1>
+          </div>
+        </div>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Message</th>
+                <th>Date</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+
+            <tbody id="tableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================== -->
+    <!-- MANAGE SKILLS -->
+    <!-- ===================================== -->
+
+    <section class="skill-admin">
+      <h2>Manage Skills</h2>
+
+      <form id="skillForm">
+        <!-- Skill Name -->
+        <input type="text" id="skillName" placeholder="Skill Name (example: Next.js)" required />
+
+        <!-- Skill Percentage -->
+        <input type="number" id="skillPercentage" placeholder="Skill Percentage (example: 80)"
+          min="0" max="100" required />
+
+        <!-- Font Awesome Icon Class -->
+        <input type="text" id="skillIconClass" placeholder="Icon Class (example: fa-brands fa-react react)"
+          required />
+         <button type="submit">Add Skill</button>
+      </form>
+
+      <!-- Dynamic Skill List -->
+
+      <div id="adminSkillList"></div>
+
+    </section>
+
+    <!-- project section -->
+    <section class="project-admin">
+      <h2>Manage Projects</h2>
+
+      <form id="projectForm">
+        <input type="text" id="projectTitle" placeholder="Project Title" required />
+        <textarea id="projectDescription" placeholder="Project Description" required>
+
+        </textarea>
+
+        <input type="text" id="projectTechnologies" placeholder="Technologies (HTML, CSS, JavaScript)"
+          required
+        />
+        <input type="file" id="projectImage" accept="image/*" />
+        <input type="url" id="projectGithub" placeholder="GitHub URL" />
+        <input type="url" id="projectLive" placeholder="Live Demo URL" />
+        <button type="submit">Add Project</button>
+      </form>
+
+      <div id="adminProjectList"></div>
+    </section>
+
+    <script src="js/dashboard.js"></script>
+  </body>
+</html>
