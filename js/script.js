@@ -134,9 +134,7 @@ async function loadSkills() {
           ${skill.name}
         </h3>
 
-        <p>
-          ${skill.percentage}%
-        </p>
+
       `;
 
       container.appendChild(skillCard);
