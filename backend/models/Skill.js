@@ -8,12 +8,12 @@ const skillSchema = new mongoose.Schema(
       trim: true,
     },
 
-    percentage: {
-      type: Number,
-      required: true,
-      min: 0,
-      max: 100,
-    },
+    // percentage: {
+    //   type: Number,
+    //   required: true,
+    //   min: 0,
+    //   max: 100,
+    // },
 
     iconClass: {
       type: String,

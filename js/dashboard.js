@@ -300,7 +300,7 @@ if (skillForm) {
     const skillData = {
       name: document.getElementById("skillName").value.trim(),
 
-      percentage: Number(document.getElementById("skillPercentage").value),
+      // percentage: Number(document.getElementById("skillPercentage").value),
 
       iconClass: document.getElementById("skillIconClass").value.trim(),
     };
@@ -376,9 +376,7 @@ async function loadAdminSkills() {
             ${skill.name}
           </h3>
 
-          <p>
-          ${skill.percentage}% 
-          </p>
+
 
           <button
             class="delete-btn"

@@ -6,20 +6,19 @@ const Skill = require("../models/Skill");
 
 const createSkill = async (req, res) => {
   try {
-    const { name, percentage, iconClass } = req.body;
+     const { name, iconClass } = req.body;
 
     // Validation
-    if (!name || percentage === undefined || !iconClass) {
+    if (!name|| !iconClass) {
       return res.status(400).json({
         success: false,
-        message: "Name, percentage and icon class are required",
+        message: "Name and icon class are required",
       });
     }
 
     // Create Skill
     const skill = await Skill.create({
       name,
-      percentage,
       iconClass,
     });
 
