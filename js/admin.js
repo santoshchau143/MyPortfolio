@@ -3,81 +3,75 @@ const button = document.getElementById("loginBtn");
 const togglePassword = document.getElementById("togglePassword");
 const passwordInput = document.getElementById("password");
 
-// Show / Hide Password
+// ==========================================
+// BACKEND API URL
+// ==========================================
+
+const API_URL = "https://myportfolio-1-ugzr.onrender.com";
+
+// ==========================================
+// SHOW / HIDE PASSWORD
+// ==========================================
+
 togglePassword.addEventListener("click", () => {
-
-    if(passwordInput.type === "password"){
-
-        passwordInput.type = "text";
-        togglePassword.classList.remove("fa-eye");
-        togglePassword.classList.add("fa-eye-slash");
-
-    }else{
-
-        passwordInput.type = "password";
-        togglePassword.classList.remove("fa-eye-slash");
-        togglePassword.classList.add("fa-eye");
-
-    }
-
+  if (passwordInput.type === "password") {
+    passwordInput.type = "text";
+    togglePassword.classList.remove("fa-eye");
+    togglePassword.classList.add("fa-eye-slash");
+  } else {
+    passwordInput.type = "password";
+    togglePassword.classList.remove("fa-eye-slash");
+    togglePassword.classList.add("fa-eye");
+  }
 });
 
-// Login
+// ==========================================
+// ADMIN LOGIN
+// ==========================================
+
 form.addEventListener("submit", async (e) => {
+  e.preventDefault();
 
-    e.preventDefault();
+  button.disabled = true;
+  button.innerHTML = "Logging in...";
 
-    button.disabled = true;
-    button.innerHTML = "Logging in...";
+  const email = document.getElementById("email").value.trim();
 
-    const email = document.getElementById("email").value.trim();
-    const password = passwordInput.value.trim();
+  const password = passwordInput.value.trim();
 
-    try{
+  try {
+    const response = await fetch(`${API_URL}/api/admin/login`, {
+      method: "POST",
 
-        const response = await fetch("http://localhost:5000/api/admin/login",{
+      headers: {
+        "Content-Type": "application/json",
+      },
 
-            method:"POST",
+      body: JSON.stringify({
+        email,
+        password,
+      }),
+    });
 
-            headers:{
-                "Content-Type":"application/json"
-            },
+    const data = await response.json();
 
-            body:JSON.stringify({
+    if (response.ok && data.success) {
+      // Save JWT token
+      localStorage.setItem("token", data.token);
 
-                email,
-                password
+      alert("Login Successful");
 
-            })
-
-        });
-
-        const data = await response.json();
-
-        if(response.ok){
-
-            localStorage.setItem("token",data.token);
-
-            alert("Login Successful");
-
-            window.location.href="dashboard.html";
-
-        }else{
-
-            alert(data.message);
-
-        }
-
-    }catch(error){
-
-        alert("Unable to connect to server.");
-
-        console.error(error);
-
+      // Redirect to Admin Dashboard
+      window.location.href = "dashboard.html";
+    } else {
+      alert(data.message || "Login Failed");
     }
+  } catch (error) {
+    console.error("Login Error:", error);
 
-    button.disabled=false;
-
-    button.innerHTML="Login";
-
+    alert("Unable to connect to server.");
+  } finally {
+    button.disabled = false;
+    button.innerHTML = "Login";
+  }
 });

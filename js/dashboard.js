@@ -1,8 +1,10 @@
 // ======================================
-// GET ADMIN TOKEN
+// GET ADMIN TOKEN & BACKEND API
 // ======================================
 
 const token = localStorage.getItem("token");
+
+const API_URL = "https://myportfolio-1-ugzr.onrender.com";
 
 if (!token) {
   alert("Please login first!");
@@ -15,8 +17,9 @@ if (!token) {
 
 async function loadMessages() {
   try {
-    const response = await fetch("http://localhost:5000/api/messages", {
+    const response = await fetch(`${API_URL}/api/messages`, {
       method: "GET",
+
       headers: {
         Authorization: `Bearer ${token}`,
       },
@@ -25,7 +28,7 @@ async function loadMessages() {
     const result = await response.json();
 
     if (!response.ok) {
-      alert(result.message);
+      alert(result.message || "Unable to load messages.");
 
       if (response.status === 401) {
         localStorage.removeItem("token");
@@ -41,15 +44,26 @@ async function loadMessages() {
 
     table.innerHTML = "";
 
+    if (!result.data || result.data.length === 0) {
+      table.innerHTML = `
+        <tr>
+          <td colspan="5">No messages found.</td>
+        </tr>
+      `;
+      return;
+    }
+
     result.data.forEach((msg) => {
       table.innerHTML += `
         <tr>
           <td>${msg.name}</td>
           <td>${msg.email}</td>
           <td>${msg.message}</td>
+
           <td>
-            ${new Date(msg.createdAt).toLocaleString()}
+            ${msg.createdAt ? new Date(msg.createdAt).toLocaleString() : "N/A"}
           </td>
+
           <td>
             <button
               class="delete-btn"
@@ -76,8 +90,9 @@ async function deleteMessage(id) {
   }
 
   try {
-    const response = await fetch(`http://localhost:5000/api/messages/${id}`, {
+    const response = await fetch(`${API_URL}/api/messages/${id}`, {
       method: "DELETE",
+
       headers: {
         Authorization: `Bearer ${token}`,
       },
@@ -87,9 +102,10 @@ async function deleteMessage(id) {
 
     if (response.ok) {
       alert("Message deleted successfully!");
+
       loadMessages();
     } else {
-      alert(result.message);
+      alert(result.message || "Unable to delete message.");
     }
   } catch (error) {
     console.error("Delete Message Error:", error);
@@ -134,11 +150,13 @@ if (projectForm) {
     }
 
     try {
-      const response = await fetch("http://localhost:5000/api/projects", {
+      const response = await fetch(`${API_URL}/api/projects`, {
         method: "POST",
+
         headers: {
           Authorization: `Bearer ${token}`,
         },
+
         body: formData,
       });
 
@@ -151,7 +169,7 @@ if (projectForm) {
 
         loadAdminProjects();
       } else {
-        alert(result.message);
+        alert(result.message || "Unable to add project.");
       }
     } catch (error) {
       console.error("Add Project Error:", error);
@@ -167,12 +185,12 @@ if (projectForm) {
 
 async function loadAdminProjects() {
   try {
-    const response = await fetch("http://localhost:5000/api/projects");
+    const response = await fetch(`${API_URL}/api/projects`);
 
     const result = await response.json();
 
     if (!response.ok) {
-      console.error("Unable to load projects");
+      console.error("Unable to load projects:", result.message);
 
       return;
     }
@@ -198,7 +216,7 @@ async function loadAdminProjects() {
             project.image
               ? `
                 <img
-                  src="http://localhost:5000/uploads/${project.image}"
+                  src="${API_URL}/uploads/${project.image}"
                   alt="${project.title}"
                 >
               `
@@ -217,7 +235,7 @@ async function loadAdminProjects() {
 
             <p>
               <strong>Technologies:</strong>
-              ${project.technologies}
+              ${project.technologies || "N/A"}
             </p>
 
             <button
@@ -247,8 +265,9 @@ async function deleteProject(id) {
   }
 
   try {
-    const response = await fetch(`http://localhost:5000/api/projects/${id}`, {
+    const response = await fetch(`${API_URL}/api/projects/${id}`, {
       method: "DELETE",
+
       headers: {
         Authorization: `Bearer ${token}`,
       },
@@ -261,7 +280,7 @@ async function deleteProject(id) {
 
       loadAdminProjects();
     } else {
-      alert(result.message);
+      alert(result.message || "Unable to delete project.");
     }
   } catch (error) {
     console.error("Delete Project Error:", error);
@@ -286,10 +305,8 @@ if (skillForm) {
       iconClass: document.getElementById("skillIconClass").value.trim(),
     };
 
-    console.log("Sending Skill:", skillData);
-
     try {
-      const response = await fetch("http://localhost:5000/api/skills", {
+      const response = await fetch(`${API_URL}/api/skills`, {
         method: "POST",
 
         headers: {
@@ -303,8 +320,6 @@ if (skillForm) {
 
       const result = await response.json();
 
-      console.log("Skill API Response:", result);
-
       if (response.ok) {
         alert("Skill added successfully!");
 
@@ -312,7 +327,7 @@ if (skillForm) {
 
         loadAdminSkills();
       } else {
-        alert(result.message || "Unable to add skill");
+        alert(result.message || "Unable to add skill.");
       }
     } catch (error) {
       console.error("Add Skill Error:", error);
@@ -328,9 +343,15 @@ if (skillForm) {
 
 async function loadAdminSkills() {
   try {
-    const response = await fetch("http://localhost:5000/api/skills");
+    const response = await fetch(`${API_URL}/api/skills`);
 
     const result = await response.json();
+
+    if (!response.ok) {
+      console.error("Unable to load skills:", result.message);
+
+      return;
+    }
 
     const skillList = document.getElementById("adminSkillList");
 
@@ -384,7 +405,7 @@ async function deleteSkill(id) {
   }
 
   try {
-    const response = await fetch(`http://localhost:5000/api/skills/${id}`, {
+    const response = await fetch(`${API_URL}/api/skills/${id}`, {
       method: "DELETE",
 
       headers: {
@@ -399,7 +420,7 @@ async function deleteSkill(id) {
 
       loadAdminSkills();
     } else {
-      alert(result.message);
+      alert(result.message || "Unable to delete skill.");
     }
   } catch (error) {
     console.error("Delete Skill Error:", error);
